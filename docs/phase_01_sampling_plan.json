@@ -1,0 +1,94 @@
+{
+  "plan_id": "atlas_phase_01_sampling_plan",
+  "version": "1.0",
+  "status": "draft",
+  "objective": {
+    "primary_goal": "Assess whether records from Wikipedia language editions, Wikimedia Commons, and Wikidata can be collected, compared, and linked through shared topics or entity identifiers.",
+    "study_type": "exploratory feasibility pilot",
+    "statistical_representativeness": false,
+    "evaluation_dimensions": [
+      "source availability",
+      "metadata completeness",
+      "language coverage",
+      "media availability",
+      "cross-source relationships"
+    ]
+  },
+  "languages": {
+    "core_wikipedia": [
+      "en",
+      "ar"
+    ],
+    "wikidata_metadata": [
+      "en",
+      "ar",
+      "fr",
+      "es",
+      "de",
+      "zh",
+      "ru",
+      "ja"
+    ]
+  },
+  "topic_families": [
+    "astronomy_space",
+    "geography_places",
+    "science_technology",
+    "nature_environment",
+    "history_culture"
+  ],
+  "article_media_relationships": {
+    "article_to_wikidata": "Record the Wikidata QID for each article when available.",
+    "wikidata_to_commons_properties": {
+      "P18": "image associated with the entity",
+      "P373": "Commons category associated with the entity"
+    },
+    "linking_rule": "Include a media relationship only when an explicit, recordable link connects it to the topic entity."
+  },
+  "modalities": {
+    "image_or_diagram": "target up to one documented candidate per topic",
+    "audio": "exploratory; no minimum quota",
+    "video": "exploratory; no minimum quota"
+  },
+  "selection_method": {
+    "method": "purposive selection stratified by topic family",
+    "topics_per_family": 2,
+    "random_sampling": false,
+    "record_selection_and_exclusion_reasons": true
+  },
+  "target_counts": {
+    "topic_families": 5,
+    "topics": 10,
+    "article_language_records": 20,
+    "image_candidates_maximum": 10
+  },
+  "actual_availability_at_documentation_time": {
+    "topics_inspected": [
+      {
+        "topic": "Earth",
+        "topic_family": "astronomy_space",
+        "wikidata_qid": "Q2"
+      }
+    ],
+    "wikipedia_articles_inspected": {
+      "en": 1,
+      "ar": 1
+    },
+    "wikidata_entities_inspected": 1,
+    "wikidata_metadata_languages_checked": 8,
+    "commons_candidates_inspected": {
+      "image": 1,
+      "audio": 1,
+      "video": 0
+    },
+    "video_availability": "undetermined; three searches returned cirrussearch-too-busy-error"
+  },
+  "limitations": [
+    "Purposive, non-random selection is not statistically representative.",
+    "Only one topic has been inspected so far.",
+    "Core Wikipedia coverage is limited to English and Arabic.",
+    "Commons search ranking may influence candidate selection.",
+    "Video availability is undetermined due to a temporary search API error.",
+    "License metadata requires independent review before reuse."
+  ]
+}
