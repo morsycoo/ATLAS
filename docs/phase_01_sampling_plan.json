@@ -118,9 +118,9 @@
       "failed": 0
     },
     "candidate_titles": {
-      "total": 2868,
-      "metadata_resolved": 2865,
-      "failed": 3
+      "candidate_title_entries": 2868,
+      "normalized_case_insensitive_title_keys": 2865,
+      "metadata_failures": 0
     },
     "media_rights": {
       "needs_review": 265,
@@ -138,7 +138,6 @@
     "Purposive, non-random selection is not statistically representative.",
     "Commons selection is bounded by explicit links, category ordering, and caps; category continuation was not exhausted.",
     "Core article coverage is English and Arabic only.",
-    "Three candidate titles returned no metadata.",
     "All media rights records remain quarantined pending source-page review.",
     "Earlier Commons search attempts returned cirrussearch-too-busy-error; linked category collection later succeeded."
   ]
