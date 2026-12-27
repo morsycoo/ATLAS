@@ -1,7 +1,7 @@
 {
   "plan_id": "atlas_phase_01_sampling_plan",
-  "version": "1.0",
-  "status": "draft",
+  "version": "2.0",
+  "status": "completed_for_source_feasibility_poc",
   "objective": {
     "primary_goal": "Assess whether records from Wikipedia language editions, Wikimedia Commons, and Wikidata can be collected, compared, and linked through shared topics or entity identifiers.",
     "study_type": "exploratory feasibility pilot",
@@ -37,58 +37,109 @@
     "nature_environment",
     "history_culture"
   ],
-  "article_media_relationships": {
-    "article_to_wikidata": "Record the Wikidata QID for each article when available.",
-    "wikidata_to_commons_properties": {
+  "selection_method": {
+    "method": "purposive selection stratified by topic family",
+    "candidate_topics": 50,
+    "topics_per_family": 10,
+    "random_sampling": false,
+    "frame_validation": "All 50 candidate topics resolved to Wikidata QIDs and English/Arabic Wikipedia titles."
+  },
+  "relationships": {
+    "article_to_wikidata": "Record the Wikidata QID and validated sitelinks for each topic.",
+    "wikidata_to_commons": {
       "P18": "image associated with the entity",
       "P373": "Commons category associated with the entity"
     },
-    "linking_rule": "Include a media relationship only when an explicit, recordable link connects it to the topic entity."
+    "linking_rule": "Include media only when an explicit P18 or P373 relationship to a sampled topic entity is recorded."
   },
-  "modalities": {
-    "image_or_diagram": "target up to one documented candidate per topic",
-    "audio": "exploratory; no minimum quota",
-    "video": "exploratory; no minimum quota"
-  },
-  "selection_method": {
-    "method": "purposive selection stratified by topic family",
-    "topics_per_family": 2,
-    "random_sampling": false,
-    "record_selection_and_exclusion_reasons": true
-  },
-  "target_counts": {
-    "topic_families": 5,
-    "topics": 10,
-    "article_language_records": 20,
-    "image_candidates_maximum": 10
-  },
-  "actual_availability_at_documentation_time": {
-    "topics_inspected": [
-      {
-        "topic": "Earth",
-        "topic_family": "astronomy_space",
-        "wikidata_qid": "Q2"
-      }
-    ],
-    "wikipedia_articles_inspected": {
-      "en": 1,
-      "ar": 1
+  "targets": {
+    "wikipedia_article_language_records": {
+      "minimum": 100,
+      "maximum": 200,
+      "actual": 100
     },
-    "wikidata_entities_inspected": 1,
-    "wikidata_metadata_languages_checked": 8,
-    "commons_candidates_inspected": {
-      "image": 1,
-      "audio": 1,
-      "video": 0
+    "wikidata_entities": {
+      "target": 50,
+      "actual": 50
     },
-    "video_availability": "undetermined; three searches returned cirrussearch-too-busy-error"
+    "commons_image_or_diagram": {
+      "minimum": 200,
+      "maximum": 300,
+      "actual": 224
+    },
+    "commons_audio": {
+      "minimum": 10,
+      "maximum": 20,
+      "actual": 16
+    },
+    "commons_video": {
+      "minimum": 20,
+      "maximum": 40,
+      "actual": 25
+    }
+  },
+  "collection_method": {
+    "wikipedia": "50 titles per language; continuation followed until complete.",
+    "wikidata": "Entity requests batched for 50 validated QIDs.",
+    "commons": "Read-only metadata from P18-linked files and bounded first-page P373 category members (up to 80 files/category), with per-topic and global modality caps.",
+    "media_binary_downloads": 0
+  },
+  "actual_availability": {
+    "topic_frame": 50,
+    "topic_families": {
+      "astronomy_space": 10,
+      "geography_places": 10,
+      "science_technology": 10,
+      "nature_environment": 10,
+      "history_culture": 10
+    },
+    "wikipedia_articles": {
+      "en": 50,
+      "ar": 50
+    },
+    "wikidata_entities": 50,
+    "wikidata_commons_relationships": {
+      "P18": 69,
+      "P373": 48,
+      "total": 117
+    },
+    "commons_media": {
+      "image": 224,
+      "audio": 16,
+      "video": 25,
+      "total": 265
+    },
+    "commons_category_requests": {
+      "successful": 48,
+      "failed": 0
+    },
+    "commons_metadata_batches": {
+      "successful": 58,
+      "failed": 0
+    },
+    "candidate_titles": {
+      "total": 2868,
+      "metadata_resolved": 2865,
+      "failed": 3
+    },
+    "media_rights": {
+      "needs_review": 265,
+      "quarantined": 265,
+      "approved": 0
+    },
+    "commons_metadata_refresh": {
+      "batches": 6,
+      "records_refreshed": 265,
+      "errors": 0,
+      "media_binary_downloads": 0
+    }
   },
   "limitations": [
     "Purposive, non-random selection is not statistically representative.",
-    "Only one topic has been inspected so far.",
-    "Core Wikipedia coverage is limited to English and Arabic.",
-    "Commons search ranking may influence candidate selection.",
-    "Video availability is undetermined due to a temporary search API error.",
-    "License metadata requires independent review before reuse."
+    "Commons selection is bounded by explicit links, category ordering, and caps; category continuation was not exhausted.",
+    "Core article coverage is English and Arabic only.",
+    "Three candidate titles returned no metadata.",
+    "All media rights records remain quarantined pending source-page review.",
+    "Earlier Commons search attempts returned cirrussearch-too-busy-error; linked category collection later succeeded."
   ]
 }

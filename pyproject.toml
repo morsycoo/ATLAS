@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atlas-phase1"
+version = "0.1.0"
+description = "Read-only Wikimedia source-feasibility prototype"
+requires-python = ">=3.13"
+dependencies = ["requests==2.34.2"]
+
+[tool.setuptools]
+package-dir = {"" = "backend/src"}
+
+[tool.setuptools.packages.find]
+where = ["backend/src"]
+
+[tool.unittest]
+start-directory = "tests"

@@ -1,0 +1,1 @@
+"""ATLAS source-feasibility prototype."""
