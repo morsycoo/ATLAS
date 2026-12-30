@@ -1,0 +1,15 @@
+README.md
+pyproject.toml
+backend/src/atlas_phase1.egg-info/PKG-INFO
+backend/src/atlas_phase1.egg-info/SOURCES.txt
+backend/src/atlas_phase1.egg-info/dependency_links.txt
+backend/src/atlas_phase1.egg-info/requires.txt
+backend/src/atlas_phase1.egg-info/top_level.txt
+backend/src/atlas/__init__.py
+backend/src/atlas/sources/__init__.py
+backend/src/atlas/sources/commons.py
+backend/src/atlas/sources/http_client.py
+backend/src/atlas/sources/rights.py
+backend/src/atlas/sources/wikidata.py
+backend/src/atlas/sources/wikipedia.py
+backend/src/atlas_phase1.egg-info/SOURCES.txt
