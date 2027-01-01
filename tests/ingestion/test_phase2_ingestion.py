@@ -42,6 +42,14 @@ class Phase2WorkflowTests(unittest.TestCase):
         self.assertEqual(result["mismatches"], [])
         self.assertEqual(result["file_count"], 110)
 
+    def test_phase2_contract_schemas_are_valid_json(self):
+        schema_dir = REPO_ROOT / "contracts" / "json_schema"
+        schemas = list(schema_dir.glob("*.schema.json"))
+        self.assertGreaterEqual(len(schemas), 6)
+        for schema in schemas:
+            value = json.loads(schema.read_text(encoding="utf-8"))
+            self.assertEqual(value.get("type"), "object")
+
     def test_full_ingestion_routes_expected_counts(self):
         with tempfile.TemporaryDirectory() as temp:
             result = run_ingestion(REPO_ROOT, output_root=Path(temp), run_id="test-full")

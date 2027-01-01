@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "atlas://contracts/lineage-event/1.0.0",
+  "type": "object",
+  "required": ["lineage_id", "run_id", "snapshot_id", "transformation", "status"],
+  "properties": {
+    "lineage_id": {"type": "string"},
+    "run_id": {"type": "string"},
+    "snapshot_id": {"type": "string"},
+    "input_hash": {"type": "string"},
+    "output_hash": {"type": "string"},
+    "transformation": {"type": "string"},
+    "status": {"type": "string"}
+  }
+}

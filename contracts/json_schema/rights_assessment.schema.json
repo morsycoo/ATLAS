@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "atlas://contracts/rights-assessment/1.0.0",
+  "type": "object",
+  "required": ["rights_status"],
+  "properties": {
+    "rights_status": {"enum": ["approved", "needs_review", "rejected"]},
+    "reason": {"type": ["string", "null"]},
+    "evidence_url": {"type": ["string", "null"], "format": "uri"},
+    "reviewed_at_utc": {"type": ["string", "null"]}
+  }
+}

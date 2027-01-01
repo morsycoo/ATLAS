@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "atlas://contracts/source-reference/1.0.0",
+  "type": "object",
+  "required": ["source_id", "source_native_id", "snapshot_id"],
+  "properties": {
+    "source_id": {"type": "string"},
+    "source_native_id": {"type": "string"},
+    "canonical_url": {"type": ["string", "null"], "format": "uri"},
+    "phase1_record_id": {"type": ["string", "null"]},
+    "snapshot_id": {"type": "string"},
+    "retrieved_at_utc": {"type": ["string", "null"]}
+  }
+}

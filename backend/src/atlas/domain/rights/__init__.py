@@ -1,0 +1,1 @@
+"""Rights assessment models."""
