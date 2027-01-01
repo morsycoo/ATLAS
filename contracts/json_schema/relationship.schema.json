@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "atlas://contracts/relationship/1.0.0",
+  "type": "object",
+  "required": ["relationship_id", "source_content_id", "target_source_native_id", "evidence_property", "snapshot_id", "run_id"],
+  "properties": {
+    "relationship_id": {"type": "string"},
+    "source_content_id": {"type": "string", "pattern": "^atlas:"},
+    "target_content_id": {"type": ["string", "null"]},
+    "target_source_native_id": {"type": "string"},
+    "evidence_property": {"enum": ["P18", "P373"]},
+    "snapshot_id": {"type": "string"},
+    "run_id": {"type": "string"}
+  }
+}

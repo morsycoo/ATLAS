@@ -1,0 +1,14 @@
+phase: 2
+schema_version: 1.0.0
+snapshot_manifest: docs/phase_02_bronze_snapshot_manifest.json
+source_policy:
+  wikipedia: source_policy:wikipedia:blueprint_scope_decision
+  wikidata: source_policy:wikidata:blueprint_scope_decision
+  commons: item_level_review_required
+rights:
+  fail_closed: true
+  quarantine_states:
+    - needs_review
+    - rejected
+hash_algorithm: sha256
+media_binary_downloads: false

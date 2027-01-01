@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "atlas://contracts/canonical-content/1.0.0",
+  "type": "object",
+  "required": ["schema_version", "content_id", "content_type", "source_id", "source_native_id", "snapshot_id", "run_id", "rights"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "content_id": {"type": "string", "pattern": "^atlas:"},
+    "content_type": {"enum": ["article", "entity", "media_metadata"]},
+    "source_id": {"type": "string"},
+    "source_native_id": {"type": "string", "minLength": 1},
+    "source_revision_id": {"type": ["string", "null"]},
+    "snapshot_id": {"type": "string"},
+    "run_id": {"type": "string"},
+    "rights": {"type": "object", "required": ["rights_status"], "properties": {"rights_status": {"enum": ["approved", "needs_review", "rejected"]}}}
+  }
+}

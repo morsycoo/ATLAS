@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "atlas://contracts/ingestion-failure/1.0.0",
+  "type": "object",
+  "required": ["failure_id", "run_id", "stage", "error_code", "retryable", "occurred_at_utc"],
+  "properties": {"failure_id": {"type": "string"}, "run_id": {"type": "string"}, "stage": {"type": "string"}, "error_code": {"type": "string"}, "retryable": {"type": "boolean"}, "occurred_at_utc": {"type": "string"}}
+}
