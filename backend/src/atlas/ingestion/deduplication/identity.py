@@ -13,7 +13,7 @@ def source_mapping(record: dict[str, Any]) -> tuple[str, str, str | None]:
         revision = str(record["revision_id"]) if record.get("revision_id") is not None else None
     elif record_type == "wikidata_entity":
         source_id = "wikidata"
-        native = record.get("qid")
+        native = record.get("qid") or record.get("source_id")
         revision = str(record["lastrevid"]) if record.get("lastrevid") is not None else None
     elif record_type == "commons_media_metadata":
         source_id = "commons"
@@ -29,7 +29,7 @@ def source_mapping(record: dict[str, Any]) -> tuple[str, str, str | None]:
 def canonical_content_id(source_id: str, source_native_id: str) -> str:
     if not source_native_id:
         raise ValueError("Stable source-native identity is required")
-    safe_source = re.sub(r"[^a-z0-9]+", "_", source_id.casefold()).strip("_")
+    safe_source = ":".join(re.sub(r"[^a-z0-9]+", "_", part.casefold()).strip("_") for part in source_id.split(":") if part)
     safe_native = re.sub(r"[^a-zA-Z0-9]+", "_", source_native_id).strip("_")
     return f"atlas:{safe_source}:{safe_native}"
 
